@@ -5,8 +5,16 @@ echo "========================================="
 echo " Zabbix Proxy Automated Installer"
 echo "========================================="
 
+echo "Enter Zabbix Server Host:"
+read -r ZBX_SERVER_HOST </dev/tty
+
+if [ -z "$ZBX_SERVER_HOST" ]; then
+  echo "Zabbix Server Host cannot be empty."
+  exit 1
+fi
+
 echo "Enter Zabbix Proxy Hostname:"
-read -r ZBX_HOSTNAME
+read -r ZBX_HOSTNAME </dev/tty
 
 if [ -z "$ZBX_HOSTNAME" ]; then
   echo "Hostname cannot be empty."
@@ -62,7 +70,7 @@ services:
     image: zabbix/zabbix-proxy-sqlite3:ubuntu-7.4.3
     container_name: zabbix-proxy
     environment:
-      - ZBX_SERVER_HOST=zabbix-poc.acorntechcorp.com
+      - ZBX_SERVER_HOST=${ZBX_SERVER_HOST}
       - ZBX_HOSTNAME=${ZBX_HOSTNAME}
       - ZBX_PROXYMODE=0
     volumes:
