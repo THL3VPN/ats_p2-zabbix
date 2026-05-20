@@ -25,7 +25,11 @@ echo "Updating Linux packages..."
 sudo apt update -y
 
 echo "Installing required packages..."
-sudo apt install -y ca-certificates curl net-tools
+sudo apt install -y ca-certificates curl net-tools openssh-server
+
+echo "Enabling SSH service..."
+sudo systemctl enable ssh
+sudo systemctl start ssh
 
 echo "Adding Docker GPG key..."
 sudo install -m 0755 -d /etc/apt/keyrings
@@ -48,6 +52,7 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin d
 echo "Enabling and starting Docker..."
 sudo systemctl enable docker
 sudo systemctl start docker
+
 
 echo "Creating Zabbix folder..."
 mkdir -p zabbix
