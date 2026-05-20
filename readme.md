@@ -8,6 +8,7 @@ The script performs the following tasks automatically:
 - Installs Docker
 - Installs Docker Compose
 - Installs required utilities
+- Installs open ssh server and enables it
 - Creates Zabbix working directory
 - Generates `docker-compose.yml`
 - Starts Zabbix Proxy container
